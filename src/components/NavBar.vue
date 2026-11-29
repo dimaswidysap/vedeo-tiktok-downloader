@@ -9,7 +9,7 @@ const toggleMove = () => {
 </script>
 <template>
   <header
-    class="w-full h-20 bg-surface border-b-4 md:border-b-2 px-2 relative items-center flex"
+    class="w-full h-20 bg-surface border-b-4 md:border-b-2 px-2 items-center flex fixed"
   >
     <section
       class="relative w-full h-full flex justify-between bg-surface z-1 items-center"

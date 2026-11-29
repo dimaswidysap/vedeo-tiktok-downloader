@@ -7,6 +7,10 @@
          hover:-translate-y-0.5 hover:shadow-[4px_5px_0px_0px_#171717]
          active:translate-x-0.5 active:translate-y-0.75 active:shadow-none;
 }
+@utility neubrutalism-container {
+  @apply block rounded-2xl border-[2.5px] border-neutral-900 bg-white 
+        text-neutral-900 shadow-[5px_6px_0px_0px_#171717];
+}
 @theme {
   --color-primary: #ff5d8f;
   --color-secondary: #ffd60a;
