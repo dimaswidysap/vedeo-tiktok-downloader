@@ -1,5 +1,7 @@
 <script setup>
 import { ref } from "vue";
+import ListNavigations from "./ListNavigations.vue";
+
 const isActive = ref(false);
 const toggleMove = () => {
   isActive.value = !isActive.value;
@@ -7,8 +9,7 @@ const toggleMove = () => {
 </script>
 <template>
   <header
-    :class="isActive ? 'shadow-none' : 'shadow-2xl'"
-    class="w-full h-20 bg-surface border-b-4 px-2 relative items-center flex"
+    class="w-full h-20 bg-surface border-b-4 md:border-b-2 px-2 relative items-center flex"
   >
     <section
       class="relative w-full h-full flex justify-between bg-surface z-1 items-center"
@@ -40,7 +41,7 @@ const toggleMove = () => {
         @click="toggleMove"
         type="button"
         aria-label="Buka Menu"
-        class="inline-flex items-center justify-center bg-secondary text-[#121212] w-12 h-11 rounded-full border-[3px] border-dark shadow-[3px_3px_0px_#121212] hover:bg-[#ffdf38] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#121212] transition-all duration-150 cursor-pointer"
+        class="md:hidden inline-flex items-center justify-center bg-secondary text-[#121212] w-12 h-11 rounded-full border-[3px] border-dark shadow-[3px_3px_0px_#121212] hover:bg-[#ffdf38] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#121212] transition-all duration-150 cursor-pointer"
       >
         <svg
           class="w-5 h-5 stroke-[#121212]"
@@ -55,16 +56,19 @@ const toggleMove = () => {
           <line x1="4" y1="17" x2="20" y2="17" />
         </svg>
       </button>
+      <ListNavigations class="hidden md:flex" />
     </section>
 
     <section
       :class="
         isActive
-          ? 'translate-y-full shadow-2xl  border-b-4 border-dark'
+          ? 'translate-y-full  border-b-4 border-dark md:hidden'
           : 'translate-y-0 shadow-none'
       "
       class="absolute bg-surface h-full w-full left-0 transition-all duration-150 ease-in-out"
-    ></section>
+    >
+      <ListNavigations :class="isActive ? 'opacity-100' : 'opacity-0'" />
+    </section>
   </header>
 </template>
 <style scoped>

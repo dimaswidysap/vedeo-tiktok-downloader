@@ -1,6 +1,12 @@
 @import url("https://fonts.googleapis.com/css2?family=Teko:wght@300..700&display=swap");
 @import "tailwindcss";
-
+@utility btn-brutal {
+  @apply inline-flex items-center justify-center leading-none
+         rounded-full border-[2.5px] border-neutral-900 font-bold text-neutral-900
+         shadow-[3px_4px_0px_0px_#171717] transition-all duration-150
+         hover:-translate-y-0.5 hover:shadow-[4px_5px_0px_0px_#171717]
+         active:translate-x-0.5 active:translate-y-0.75 active:shadow-none;
+}
 @theme {
   --color-primary: #ff5d8f;
   --color-secondary: #ffd60a;
