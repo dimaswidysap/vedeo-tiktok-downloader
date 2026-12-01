@@ -1,6 +1,32 @@
-<script setup></script>
+<script setup>
+import { ref } from "vue"; // 1. Import ref
+
+const pastedText = ref("");
+const errorMessage = ref("");
+
+const pasteFromClipboard = async () => {
+  errorMessage.value = "";
+
+  if (!navigator.clipboard || !navigator.clipboard.readText) {
+    errorMessage.value = "Browser tidak mendukung fitur baca clipboard.";
+    return;
+  }
+
+  try {
+    const text = await navigator.clipboard.readText();
+    pastedText.value = text;
+  } catch (err) {
+    errorMessage.value =
+      "Gagal menempel teks. Pastikan izin clipboard diberikan.";
+    console.error("Clipboard error:", err);
+  }
+};
+</script>
+
 <template>
-  <section class="w-full px-2 flex flex-col justify-center items-center">
+  <section
+    class="w-full px-2 flex flex-col justify-center items-center lg:w-1/2 lg:m-auto"
+  >
     <h3
       class="neubrutalism-container py-1 px-2 bg-primary font-primary text-xl max-w-max -rotate-6"
     >
@@ -17,18 +43,24 @@
       seconds 100% free, unlimited, and zero watermarks
     </strong>
 
-    <!-- inputan link -->
+    <!-- container inputan link -->
     <section
-      class="w-full bg-white neubrutalism-container rounded-md mt-10 flex flex-col px-3 py-3"
+      class="w-full bg-white neubrutalism-container rounded-md mt-10 flex flex-col px-3 py-3 lg:flex-row gap-4 lg:items-center"
     >
+      <!-- container form -->
       <div
-        class="relative border-black border-2 rounded-md w-full neubrutalism-container flex items-center"
+        class="relative h-16 border-black border-2 rounded-md w-full neubrutalism-container flex items-center lg:w-[70%]"
       >
+        <!-- 2. Tambahkan v-model & padding kanan (pr-16) -->
         <input
+          v-model="pastedText"
           type="text"
-          class="w-full h-full py-4 px-1 active:border-none focus:border-none focus:outline-none"
+          placeholder="Paste TikTok link here..."
+          class="w-full h-full pl-3 pr-16 active:border-none focus:border-none focus:outline-none"
         />
         <button
+          type="button"
+          @click="pasteFromClipboard"
           class="absolute h-[70%] aspect-square bg-amber-400 right-0 mr-3 rounded-md btn-brutal flex justify-center items-center"
         >
           <svg
@@ -49,10 +81,16 @@
           </svg>
         </button>
       </div>
-
-      <button class="btn-brutal mt-3 rounded-md py-6 bg-secondary">
+      <!-- button -->
+      <button
+        class="btn-brutal h-16 rounded-md py-4 px-1 bg-secondary lg:w-[30%]"
+      >
         DOWNLOAD NOW!
       </button>
     </section>
+
+    <p v-if="errorMessage" class="text-red-500 text-sm mt-2 font-medium">
+      {{ errorMessage }}
+    </p>
   </section>
 </template>
