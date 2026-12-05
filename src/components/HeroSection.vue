@@ -1,5 +1,6 @@
 <script setup>
-import { ref } from "vue"; // 1. Import ref
+import { ref } from "vue";
+import PreviewVedeo from "./PreviewVedeo.vue";
 
 const pastedText = ref("");
 const errorMessage = ref("");
@@ -89,8 +90,10 @@ const pasteFromClipboard = async () => {
       </button>
     </section>
 
-    <p v-if="errorMessage" class="text-red-500 text-sm mt-2 font-medium">
+    <!-- <p v-if="errorMessage" class="text-red-500 text-sm mt-2 font-medium">
       {{ errorMessage }}
-    </p>
+    </p> -->
+
+    <PreviewVedeo />
   </section>
 </template>

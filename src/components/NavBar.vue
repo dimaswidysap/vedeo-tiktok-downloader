@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from "vue";
 import ListNavigations from "./ListNavigations.vue";
+import PreviewVedeo from "./PreviewVedeo.vue";
 
 const isActive = ref(false);
 const toggleMove = () => {
@@ -9,7 +10,7 @@ const toggleMove = () => {
 </script>
 <template>
   <header
-    class="w-full h-20 bg-surface border-b-4 md:border-b-2 px-2 items-center flex fixed"
+    class="w-full h-20 bg-surface border-b-4 md:border-b-2 px-2 items-center flex fixed z-50"
   >
     <section
       class="relative w-full h-full flex justify-between bg-surface z-1 items-center"
